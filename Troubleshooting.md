@@ -17,15 +17,17 @@ The client requires an absolute URL such as `http://localhost:8080/tremor` or `h
 ### Fix
 
 ```java
-new TremorClient("http://localhost:8080/tremor", "your-api-key");
-new TremorClient("https://tremor.example.com/tremor", "your-api-key");
+String tremorKey = "...";
+
+new TremorClient("http://localhost:8080/tremor", tremorKey);
+new TremorClient("https://tremor.example.com/tremor", tremorKey);
 ```
 
 Do not pass a relative path such as `/tremor`.
 
 ---
 
-## Blank API key
+## Missing Client Key
 
 ### Symptom
 
@@ -33,12 +35,12 @@ Do not pass a relative path such as `/tremor`.
 
 ### Cause
 
-The API key is blank or missing.
+The key passed into `TremorClient` is blank or missing.
 
 ### Fix
 
 ```java
-new TremorClient("http://localhost:8080/tremor", "real-api-key");
+new TremorClient("http://localhost:8080/tremor", tremorKey);
 ```
 
 ---
@@ -51,7 +53,7 @@ new TremorClient("http://localhost:8080/tremor", "real-api-key");
 
 ### Causes
 
-- wrong API key
+- wrong Tremor key
 - wrong Tremor environment
 - request sent to the wrong server
 
@@ -132,7 +134,8 @@ Pass the shared `OkHttpClient` into `TremorClient` and manage its lifecycle at t
 
 ```java
 OkHttpClient shared = new OkHttpClient();
-TremorClient client = new TremorClient("https://tremor.example.com/tremor", "your-api-key", shared);
+String tremorKey = "...";
+TremorClient client = new TremorClient("https://tremor.example.com/tremor", tremorKey, shared);
 ```
 
 `TremorClient.close()` does not shut down a caller-provided client.

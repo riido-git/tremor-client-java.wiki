@@ -76,7 +76,9 @@ Use the smallest possible send flow:
 ```java
 import in.riido.tremor.client.TremorClient;
 
-try (TremorClient client = new TremorClient("http://localhost:8080/tremor", "your-api-key")) {
+String tremorKey = "...";
+
+try (TremorClient client = new TremorClient("http://localhost:8080/tremor", tremorKey)) {
     client.send(new IllegalStateException("installation test"));
 }
 ```

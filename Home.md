@@ -7,7 +7,6 @@
 ## What It Covers
 
 - Synchronous ingestion to `POST /tremor/api/v1/ingest`
-- Pass your Tremor key once to the client and let the client handle the request details
 - Direct `Throwable` capture for the easy path
 - Explicit event builders when you want full payload control
 - Caller-managed or library-managed `OkHttpClient`
@@ -23,8 +22,9 @@ import in.riido.tremor.client.TremorClient;
 
 public final class ErrorReporter {
 
+    private final String tremorKey = "...";
     private final TremorClient tremorClient =
-        new TremorClient("https://tremor.example.com/tremor", "your-api-key");
+        new TremorClient("https://tremor.example.com/tremor", tremorKey);
 
     public TremorClient tremor() {
         return tremorClient;
@@ -42,8 +42,9 @@ import in.riido.tremor.client.TremorClient;
 
 public final class OrderService {
 
+    private final String tremorKey = "...";
     private final TremorClient tremorClient =
-        new TremorClient("https://tremor.example.com/tremor", "your-api-key");
+        new TremorClient("https://tremor.example.com/tremor", tremorKey);
 
     public void processOrder(String orderId) {
         try {
@@ -75,8 +76,9 @@ import in.riido.tremor.client.TremorClient;
 
 public final class CacheRefreshJob {
 
+    private final String tremorKey = "...";
     private final TremorClient tremorClient =
-        new TremorClient("https://tremor.example.com/tremor", "your-api-key");
+        new TremorClient("https://tremor.example.com/tremor", tremorKey);
 
     public void refresh() {
         tremorClient.reportAndSuppress(
@@ -98,6 +100,8 @@ import in.riido.tremor.client.model.TremorError;
 import in.riido.tremor.client.model.TremorEvent;
 import in.riido.tremor.client.model.TremorStackFrame;
 
+String tremorKey = "...";
+
 TremorError error = TremorError.builder()
     .className("java.lang.IllegalStateException")
     .message("checkout failed")
@@ -111,7 +115,7 @@ TremorEvent event = TremorEvent.builder()
     .error(error)
     .build();
 
-try (TremorClient client = new TremorClient("your-api-key")) {
+try (TremorClient client = new TremorClient(tremorKey)) {
     String fingerprint = client.send(event);
 }
 ```
@@ -120,7 +124,6 @@ try (TremorClient client = new TremorClient("your-api-key")) {
 
 - Java 8 or higher
 - A Tremor server exposing `/tremor/api/v1/ingest`
-- A valid Tremor API key
 
 ## Getting Started
 

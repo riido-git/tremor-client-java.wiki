@@ -25,6 +25,8 @@ import in.riido.tremor.client.model.TremorStackFrame;
 import in.riido.tremor.client.model.TremorUser;
 import java.time.OffsetDateTime;
 
+String tremorKey = "...";
+
 TremorError error = TremorError.builder()
     .className("java.lang.IllegalStateException")
     .message("checkout failed")
@@ -64,7 +66,7 @@ TremorEvent event = TremorEvent.builder()
             .build())
     .build();
 
-try (TremorClient client = new TremorClient("your-api-key")) {
+try (TremorClient client = new TremorClient(tremorKey)) {
     String fingerprint = client.send(event);
 }
 ```

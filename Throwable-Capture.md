@@ -7,7 +7,9 @@ This is the easiest path for most applications. Give the client a `Throwable`, a
 ```java
 import in.riido.tremor.client.TremorClient;
 
-try (TremorClient client = new TremorClient("your-api-key")) {
+String tremorKey = "...";
+
+try (TremorClient client = new TremorClient(tremorKey)) {
     String fingerprint = client.send(new IllegalStateException("checkout failed"));
 }
 ```
@@ -23,6 +25,8 @@ import in.riido.tremor.client.model.TremorBreadcrumb;
 import in.riido.tremor.client.model.TremorClientInfo;
 import in.riido.tremor.client.model.TremorEnvironment;
 import in.riido.tremor.client.model.TremorUser;
+
+String tremorKey = "...";
 
 TremorCaptureOptions options = TremorCaptureOptions.builder()
     .machineName("api-1")
@@ -50,7 +54,7 @@ TremorCaptureOptions options = TremorCaptureOptions.builder()
             .build())
     .build();
 
-try (TremorClient client = new TremorClient("your-api-key")) {
+try (TremorClient client = new TremorClient(tremorKey)) {
     client.send(new IllegalStateException("checkout failed"), options);
 }
 ```

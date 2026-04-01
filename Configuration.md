@@ -25,20 +25,12 @@ This page covers the client constructors, base URL rules, and `OkHttpClient` own
 Examples:
 
 ```java
-new TremorClient("your-api-key");
-new TremorClient("http://localhost:8080/tremor", "your-api-key");
-new TremorClient("https://tremor.example.com/tremor", "your-api-key");
-new TremorClient("https://tremor.example.com/tremor/api/v1/ingest", "your-api-key");
-```
+String tremorKey = "...";
 
-## API Key
-
-Pass your Tremor key to the constructor and use the client normally.
-
-The low-level HTTP authentication details are handled internally by the client.
-
-```java
-TremorClient client = new TremorClient("http://localhost:8080/tremor", "your-api-key");
+new TremorClient(tremorKey);
+new TremorClient("http://localhost:8080/tremor", tremorKey);
+new TremorClient("https://tremor.example.com/tremor", tremorKey);
+new TremorClient("https://tremor.example.com/tremor/api/v1/ingest", tremorKey);
 ```
 
 ## OkHttp Ownership
@@ -56,10 +48,11 @@ This is the correct setup when your application already has a shared `OkHttpClie
 import in.riido.tremor.client.TremorClient;
 import okhttp3.OkHttpClient;
 
+String tremorKey = "...";
 OkHttpClient okHttpClient = new OkHttpClient();
 
 TremorClient client =
-    new TremorClient("https://tremor.example.com/tremor", "your-api-key", okHttpClient);
+    new TremorClient("https://tremor.example.com/tremor", tremorKey, okHttpClient);
 ```
 
 ## Default Timeouts
@@ -86,7 +79,9 @@ If you need different transport behavior, provide your own `OkHttpClient`.
 Use `try`-with-resources when the library owns the transport:
 
 ```java
-try (TremorClient client = new TremorClient("your-api-key")) {
+String tremorKey = "...";
+
+try (TremorClient client = new TremorClient(tremorKey)) {
     client.send(new IllegalStateException("boom"));
 }
 ```

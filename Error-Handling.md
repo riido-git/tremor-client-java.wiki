@@ -24,7 +24,9 @@ It carries:
 Example:
 
 ```java
-try (TremorClient client = new TremorClient("your-api-key")) {
+String tremorKey = "...";
+
+try (TremorClient client = new TremorClient(tremorKey)) {
     client.send(new IllegalStateException("checkout failed"));
 } catch (TremorApiException e) {
     System.err.println(e.getStatusCode());
@@ -59,7 +61,7 @@ Validation failures happen before the HTTP request is executed.
 
 Examples:
 
-- blank API key
+- blank client key
 - null event
 - null throwable
 - missing `error.className`
@@ -72,7 +74,9 @@ These failures use `IllegalArgumentException`.
 ## Catching Failures Cleanly
 
 ```java
-try (TremorClient client = new TremorClient("https://tremor.example.com/tremor", "your-api-key")) {
+String tremorKey = "...";
+
+try (TremorClient client = new TremorClient("https://tremor.example.com/tremor", tremorKey)) {
     String fingerprint = client.send(new IllegalStateException("checkout failed"));
 } catch (TremorApiException e) {
     // Tremor rejected the request
