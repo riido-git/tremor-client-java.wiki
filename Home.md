@@ -2,6 +2,8 @@
 
 **tremor-client-java** is a lightweight Java 8 client for Tremor ingestion. It keeps the public API small, uses OkHttp for transport, Gson for JSON, and focuses on one job: sending exception events to Tremor cleanly.
 
+`TremorClient` is thread-safe and can be reused as a singleton in your application.
+
 ## What It Covers
 
 - Synchronous ingestion to `POST /tremor/api/v1/ingest`
@@ -14,48 +16,79 @@
 
 ## Quick Examples
 
-### Capture a Throwable
+### Singleton Client
 
 ```java
 import in.riido.tremor.client.TremorClient;
 
-try (TremorClient client = new TremorClient("your-api-key")) {
-    String fingerprint = client.send(new IllegalStateException("checkout failed"));
+public final class ErrorReporter {
+
+    private final TremorClient tremorClient =
+        new TremorClient("https://tremor.example.com/tremor", "your-api-key");
+
+    public TremorClient tremor() {
+        return tremorClient;
+    }
 }
 ```
 
-### Capture a Throwable with Tags and Custom Data
+Most applications should create one `TremorClient` and reuse it.
+
+### Real-World Catch Block Example
 
 ```java
 import in.riido.tremor.client.TremorCaptureOptions;
 import in.riido.tremor.client.TremorClient;
 
-TremorCaptureOptions options = TremorCaptureOptions.builder()
-    .tag("payments")
-    .tag("critical")
-    .putUserCustomData("orderId", "12345")
-    .version("1.2.3")
-    .build();
+public final class OrderService {
 
-try (TremorClient client = new TremorClient("http://localhost:8080/tremor", "your-api-key")) {
-    String fingerprint = client.send(new IllegalStateException("checkout failed"), options);
+    private final TremorClient tremorClient =
+        new TremorClient("https://tremor.example.com/tremor", "your-api-key");
+
+    public void processOrder(String orderId) {
+        try {
+            chargePayment(orderId);
+            reserveInventory(orderId);
+        } catch (Exception exception) {
+            tremorClient.send(
+                exception,
+                TremorCaptureOptions.builder()
+                    .tag("orders")
+                    .tag("payment")
+                    .tag("critical")
+                    .putUserCustomData("orderId", orderId)
+                    .version("1.2.3")
+                    .build());
+            throw exception;
+        }
+    }
 }
 ```
 
-### Suppress, Report, and Continue
+This is the most common pattern: catch, send to Tremor with tags and custom data, then keep your normal exception flow.
+
+### Suppress Strategy for Best-Effort Work
 
 ```java
 import in.riido.tremor.client.TremorCaptureOptions;
 import in.riido.tremor.client.TremorClient;
 
-try (TremorClient client = new TremorClient("your-api-key")) {
-    client.reportAndSuppress(
+public final class CacheRefreshJob {
+
+    private final TremorClient tremorClient =
+        new TremorClient("https://tremor.example.com/tremor", "your-api-key");
+
+    public void refresh() {
+        tremorClient.reportAndSuppress(
         TremorCaptureOptions.builder().tag("background-job").build(),
         () -> {
-            runJob();
+            refreshCacheFromRemote();
         });
+    }
 }
 ```
+
+Use `reportAndSuppress(...)` only when you intentionally want to report the failure and continue running.
 
 ### Send an Explicit Event
 
