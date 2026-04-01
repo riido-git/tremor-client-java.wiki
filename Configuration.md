@@ -31,9 +31,11 @@ new TremorClient("https://tremor.example.com/tremor", "your-api-key");
 new TremorClient("https://tremor.example.com/tremor/api/v1/ingest", "your-api-key");
 ```
 
-## Authentication
+## API Key
 
-Each request sends the API key in the `X-API-Key` header.
+Pass your Tremor key to the constructor and use the client normally.
+
+The low-level HTTP authentication details are handled internally by the client.
 
 ```java
 TremorClient client = new TremorClient("http://localhost:8080/tremor", "your-api-key");

@@ -57,7 +57,7 @@ new TremorClient("http://localhost:8080/tremor", "real-api-key");
 
 ### Fixes
 
-- verify the `X-API-Key`
+- verify the key you passed into `TremorClient`
 - verify the Tremor base URL
 - verify the final request target is `/tremor/api/v1/ingest`
 

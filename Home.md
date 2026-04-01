@@ -7,7 +7,7 @@
 ## What It Covers
 
 - Synchronous ingestion to `POST /tremor/api/v1/ingest`
-- API key authentication with `X-API-Key`
+- Pass your Tremor key once to the client and let the client handle the request details
 - Direct `Throwable` capture for the easy path
 - Explicit event builders when you want full payload control
 - Caller-managed or library-managed `OkHttpClient`
@@ -80,10 +80,10 @@ public final class CacheRefreshJob {
 
     public void refresh() {
         tremorClient.reportAndSuppress(
-        TremorCaptureOptions.builder().tag("background-job").build(),
-        () -> {
-            refreshCacheFromRemote();
-        });
+            TremorCaptureOptions.builder().tag("background-job").build(),
+            () -> {
+                refreshCacheFromRemote();
+            });
     }
 }
 ```
