@@ -66,7 +66,7 @@ TremorEvent event = TremorEvent.builder()
             .build())
     .build();
 
-try (TremorClient client = new TremorClient(tremorKey)) {
+try (TremorClient client = TremorClient.builder(tremorKey).build()) {
     String fingerprint = client.send(event);
 }
 ```

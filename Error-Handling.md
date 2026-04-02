@@ -26,7 +26,7 @@ Example:
 ```java
 String tremorKey = "...";
 
-try (TremorClient client = new TremorClient(tremorKey)) {
+try (TremorClient client = TremorClient.builder(tremorKey).build()) {
     client.send(new IllegalStateException("checkout failed"));
 } catch (TremorApiException e) {
     System.err.println(e.getStatusCode());
@@ -76,7 +76,8 @@ These failures use `IllegalArgumentException`.
 ```java
 String tremorKey = "...";
 
-try (TremorClient client = new TremorClient("https://tremor.example.com/tremor", tremorKey)) {
+try (TremorClient client =
+    TremorClient.builder(tremorKey).baseUrl("https://tremor.example.com/tremor").build()) {
     String fingerprint = client.send(new IllegalStateException("checkout failed"));
 } catch (TremorApiException e) {
     // Tremor rejected the request

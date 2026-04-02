@@ -1,17 +1,17 @@
 # Configuration
 
-This page covers the client constructors, base URL rules, and `OkHttpClient` ownership model.
+This page covers the client builder, base URL rules, and `OkHttpClient` ownership model.
 
-## Constructors
+## Builder
 
 `TremorClient` is the main public entry point.
 
-| Constructor | Use case |
+| Builder call | Use case |
 |-------------|----------|
-| `new TremorClient(apiKey)` | Use local Tremor at `http://localhost:8080/tremor` |
-| `new TremorClient(baseUrl, apiKey)` | Use a specific Tremor server |
-| `new TremorClient(apiKey, okHttpClient)` | Reuse your own shared `OkHttpClient` with the default base URL |
-| `new TremorClient(baseUrl, apiKey, okHttpClient)` | Reuse your own shared `OkHttpClient` and custom base URL |
+| `TremorClient.builder(tremorKey).build()` | Use local Tremor at `http://localhost:8080/tremor` |
+| `TremorClient.builder(tremorKey).baseUrl(baseUrl).build()` | Use a specific Tremor server |
+| `TremorClient.builder(tremorKey).httpClient(okHttpClient).build()` | Reuse your own shared `OkHttpClient` with the default base URL |
+| `TremorClient.builder(tremorKey).baseUrl(baseUrl).httpClient(okHttpClient).build()` | Reuse your own shared `OkHttpClient` and custom base URL |
 
 ## Base URL Rules
 
@@ -27,10 +27,10 @@ Examples:
 ```java
 String tremorKey = "...";
 
-new TremorClient(tremorKey);
-new TremorClient("http://localhost:8080/tremor", tremorKey);
-new TremorClient("https://tremor.example.com/tremor", tremorKey);
-new TremorClient("https://tremor.example.com/tremor/api/v1/ingest", tremorKey);
+TremorClient.builder(tremorKey).build();
+TremorClient.builder(tremorKey).baseUrl("http://localhost:8080/tremor").build();
+TremorClient.builder(tremorKey).baseUrl("https://tremor.example.com/tremor").build();
+TremorClient.builder(tremorKey).baseUrl("https://tremor.example.com/tremor/api/v1/ingest").build();
 ```
 
 ## OkHttp Ownership
@@ -52,7 +52,10 @@ String tremorKey = "...";
 OkHttpClient okHttpClient = new OkHttpClient();
 
 TremorClient client =
-    new TremorClient("https://tremor.example.com/tremor", tremorKey, okHttpClient);
+    TremorClient.builder(tremorKey)
+        .baseUrl("https://tremor.example.com/tremor")
+        .httpClient(okHttpClient)
+        .build();
 ```
 
 ## Default Timeouts
@@ -81,7 +84,7 @@ Use `try`-with-resources when the library owns the transport:
 ```java
 String tremorKey = "...";
 
-try (TremorClient client = new TremorClient(tremorKey)) {
+try (TremorClient client = TremorClient.builder(tremorKey).build()) {
     client.send(new IllegalStateException("boom"));
 }
 ```

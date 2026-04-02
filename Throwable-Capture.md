@@ -9,7 +9,7 @@ import in.riido.tremor.client.TremorClient;
 
 String tremorKey = "...";
 
-try (TremorClient client = new TremorClient(tremorKey)) {
+try (TremorClient client = TremorClient.builder(tremorKey).build()) {
     String fingerprint = client.send(new IllegalStateException("checkout failed"));
 }
 ```
@@ -54,7 +54,7 @@ TremorCaptureOptions options = TremorCaptureOptions.builder()
             .build())
     .build();
 
-try (TremorClient client = new TremorClient(tremorKey)) {
+try (TremorClient client = TremorClient.builder(tremorKey).build()) {
     client.send(new IllegalStateException("checkout failed"), options);
 }
 ```

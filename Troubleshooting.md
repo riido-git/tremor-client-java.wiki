@@ -19,8 +19,8 @@ The client requires an absolute URL such as `http://localhost:8080/tremor` or `h
 ```java
 String tremorKey = "...";
 
-new TremorClient("http://localhost:8080/tremor", tremorKey);
-new TremorClient("https://tremor.example.com/tremor", tremorKey);
+TremorClient.builder(tremorKey).baseUrl("http://localhost:8080/tremor").build();
+TremorClient.builder(tremorKey).baseUrl("https://tremor.example.com/tremor").build();
 ```
 
 Do not pass a relative path such as `/tremor`.
@@ -40,7 +40,7 @@ The key passed into `TremorClient` is blank or missing.
 ### Fix
 
 ```java
-new TremorClient("http://localhost:8080/tremor", tremorKey);
+TremorClient.builder(tremorKey).baseUrl("http://localhost:8080/tremor").build();
 ```
 
 ---
@@ -135,7 +135,11 @@ Pass the shared `OkHttpClient` into `TremorClient` and manage its lifecycle at t
 ```java
 OkHttpClient shared = new OkHttpClient();
 String tremorKey = "...";
-TremorClient client = new TremorClient("https://tremor.example.com/tremor", tremorKey, shared);
+TremorClient client =
+    TremorClient.builder(tremorKey)
+        .baseUrl("https://tremor.example.com/tremor")
+        .httpClient(shared)
+        .build();
 ```
 
 `TremorClient.close()` does not shut down a caller-provided client.

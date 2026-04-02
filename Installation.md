@@ -78,7 +78,8 @@ import in.riido.tremor.client.TremorClient;
 
 String tremorKey = "...";
 
-try (TremorClient client = new TremorClient("http://localhost:8080/tremor", tremorKey)) {
+try (TremorClient client =
+    TremorClient.builder(tremorKey).baseUrl("http://localhost:8080/tremor").build()) {
     client.send(new IllegalStateException("installation test"));
 }
 ```

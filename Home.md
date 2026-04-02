@@ -24,7 +24,7 @@ public final class ErrorReporter {
 
     private final String tremorKey = "...";
     private final TremorClient tremorClient =
-        new TremorClient("https://tremor.example.com/tremor", tremorKey);
+        TremorClient.builder(tremorKey).baseUrl("https://tremor.example.com/tremor").build();
 
     public TremorClient tremor() {
         return tremorClient;
@@ -44,7 +44,7 @@ public final class OrderService {
 
     private final String tremorKey = "...";
     private final TremorClient tremorClient =
-        new TremorClient("https://tremor.example.com/tremor", tremorKey);
+        TremorClient.builder(tremorKey).baseUrl("https://tremor.example.com/tremor").build();
 
     public void processOrder(String orderId) {
         try {
@@ -78,7 +78,7 @@ public final class CacheRefreshJob {
 
     private final String tremorKey = "...";
     private final TremorClient tremorClient =
-        new TremorClient("https://tremor.example.com/tremor", tremorKey);
+        TremorClient.builder(tremorKey).baseUrl("https://tremor.example.com/tremor").build();
 
     public void refresh() {
         tremorClient.reportAndSuppress(
@@ -115,7 +115,7 @@ TremorEvent event = TremorEvent.builder()
     .error(error)
     .build();
 
-try (TremorClient client = new TremorClient(tremorKey)) {
+try (TremorClient client = TremorClient.builder(tremorKey).build()) {
     String fingerprint = client.send(event);
 }
 ```
